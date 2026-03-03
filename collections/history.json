@@ -1,0 +1,52 @@
+{
+  "id": "_pb_history_auth_",
+  "name": "history",
+  "type": "base",
+  "schema": [
+    {
+      "system": false,
+      "id": "user_relation",
+      "name": "user",
+      "type": "relation",
+      "required": true,
+      "presentable": false,
+      "unique": false,
+      "options": {
+        "collectionId": "_pb_users_auth_",
+        "cascadeDelete": false,
+        "minSelect": null,
+        "maxSelect": 1
+      }
+    },
+    {
+      "system": false,
+      "id": "original_text",
+      "name": "original_text",
+      "type": "editor",
+      "required": true,
+      "presentable": false,
+      "unique": false,
+      "options": {
+        "convertUrls": false
+      }
+    },
+    {
+      "system": false,
+      "id": "analysis_json",
+      "name": "analysis_json",
+      "type": "json",
+      "required": true,
+      "presentable": false,
+      "unique": false,
+      "options": {
+        "maxSize": 2000000
+      }
+    }
+  ],
+  "listRule": "user = @request.auth.id",
+  "viewRule": "user = @request.auth.id",
+  "createRule": "user = @request.auth.id",
+  "updateRule": "user = @request.auth.id",
+  "deleteRule": "user = @request.auth.id",
+  "options": {}
+}
